@@ -1,7 +1,9 @@
+import { useParams, useNavigate } from 'react-router-dom';
 import { getMovieById } from '../data/movies.js';
 
 export default function MoviePage() {
-  const id = 'inception';
+  const { id } = useParams();
+  const navigate = useNavigate();
   const movie = getMovieById(id);
 
   if (!movie) {
@@ -12,8 +14,18 @@ export default function MoviePage() {
     <section className="page-shell">
       <div className="movie-detail">
         <div className="detail-poster" style={{ background: movie.color }}>
-          <span>{movie.title[0]}</span>
-          <small>{movie.year}</small>
+          {movie.poster ? (
+            <img
+              src={movie.poster}
+              alt={movie.title}
+              className="poster-img"
+            />
+          ) : (
+            <>
+              <span>{movie.title[0]}</span>
+              <small>{movie.year}</small>
+            </>
+          )}
         </div>
 
         <div className="detail-content">
@@ -34,7 +46,11 @@ export default function MoviePage() {
             <strong>{movie.director}</strong>
           </div>
 
-          <button className="secondary-btn" type="button">
+          <button
+            className="secondary-btn"
+            type="button"
+            onClick={() => navigate(-1)}
+          >
             ← Назад
           </button>
         </div>

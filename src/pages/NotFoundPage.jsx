@@ -6,13 +6,12 @@ export default function NotFoundPage() {
   const navigate = useNavigate();
 
   return (
-    <section className="page-shell">
-      <StatusBlock
-        title="Страница не найдена"
-        text={`Похоже, адреса «${location.pathname}» нет в MovieBox.`}
-        buttonText="На главную"
-        onClick={() => navigate('/')}
-      />
-    </section>
+    <StatusBlock
+      emoji="🍂"
+      title="Такой страницы нет"
+      subtitle={`Путь "${location.pathname}" не совпал ни с одним маршрутом.`}
+      actionLabel="Вернуться на главную"
+      onAction={() => navigate('/')}
+    />
   );
 }

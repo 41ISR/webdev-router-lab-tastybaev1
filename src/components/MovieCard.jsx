@@ -1,50 +1,26 @@
-import { useParams, useNavigate } from 'react-router-dom';
-import { getMovieById } from '../data/movies.js';
+import { Link } from 'react-router-dom';
 
-export default function MoviePage() {
-  const { id } = useParams();
-  const navigate = useNavigate();
-  const movie = getMovieById(id);
-
-  if (!movie) {
-    return <div className="inline-error">Фильм не найден.</div>;
-  }
-
+export default function MovieCard({ movie }) {
   return (
-    <section className="page-shell">
-      <div className="movie-detail">
-        <div className="detail-poster" style={{ background: movie.color }}>
-          <span>{movie.title[0]}</span>
-          <small>{movie.year}</small>
-        </div>
+    <Link to={`/movies/${movie.id}`} className="movie-card">
+      <div className="poster" style={{ background: movie.color }}>
+        {movie.poster && (
+          <img
+            src={movie.poster}
+            alt={movie.title}
+            className="poster-img"
+            loading="lazy"
+          />
+        )}
+      </div>
 
-        <div className="detail-content">
-          <span className="eyebrow">{movie.genreLabel.toUpperCase()}</span>
-          <h1>{movie.title}</h1>
-          <p className="original-title">{movie.originalTitle}</p>
-
-          <div className="movie-meta">
-            <span>★ {movie.rating}</span>
-            <span>{movie.year}</span>
-            <span>{movie.duration}</span>
-          </div>
-
-          <p className="description">{movie.description}</p>
-
-          <div className="director">
-            <span>Режиссёр</span>
-            <strong>{movie.director}</strong>
-          </div>
-
-          <button
-            className="secondary-btn"
-            type="button"
-            onClick={() => navigate(-1)}
-          >
-            ← Назад
-          </button>
+      <div className="movie-info">
+        <h3>{movie.title}</h3>
+        <p>{movie.genreLabel} · {movie.year}</p>
+        <div className="rating">
+          <span>★</span> {movie.rating}
         </div>
       </div>
-    </section>
+    </Link>
   );
 }
