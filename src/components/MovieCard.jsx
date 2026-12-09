@@ -1,10 +1,17 @@
-export default function MovieCard({ movie }) {
+import { Link } from 'react-router-dom';
 
+export default function MovieCard({ movie }) {
   return (
-    <a href={`/movies/${movie.id}`} className="movie-card">
+    <Link to={`/movies/${movie.id}`} className="movie-card">
       <div className="poster" style={{ background: movie.color }}>
-        <span className="poster-mark">{movie.title[0]}</span>
-        <span className="poster-year">{movie.year}</span>
+        {movie.poster && (
+          <img
+            src={movie.poster}
+            alt={movie.title}
+            className="poster-img"
+            loading="lazy"
+          />
+        )}
       </div>
 
       <div className="movie-info">
@@ -14,6 +21,6 @@ export default function MovieCard({ movie }) {
           <span>★</span> {movie.rating}
         </div>
       </div>
-    </a>
+    </Link>
   );
 }

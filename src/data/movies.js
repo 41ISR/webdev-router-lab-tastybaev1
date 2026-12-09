@@ -18,6 +18,7 @@ export const movies = [
     duration: '2ч 28м',
     director: 'Кристофер Нолан',
     color: '#384d68',
+    poster: 'https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1629390/8ab9a119-dd74-44f0-baec-0629797483d7/300x450', 
     description: 'Профессиональный вор проникает в сны людей и получает задание внедрить идею в подсознание.',
   },
   {
@@ -31,6 +32,7 @@ export const movies = [
     duration: '2ч 49м',
     director: 'Кристофер Нолан',
     color: '#3e4655',
+    poster: 'https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1600647/430042eb-ee69-4818-aed0-a312400a26bf/300x450', 
     description: 'Группа исследователей отправляется через космический портал на поиски нового дома для человечества.',
   },
   {
@@ -43,7 +45,9 @@ export const movies = [
     rating: '8.1',
     duration: '1ч 40м',
     director: 'Уэс Андерсон',
+    poster: 'https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1629390/ea08a062-81a9-46e9-a475-e49388216eea/300x450', 
     color: '#8d5c62',
+
     description: 'История легендарного консьержа и его молодого помощника в необычном европейском отеле.',
   },
   {
@@ -57,6 +61,7 @@ export const movies = [
     duration: '3ч 09м',
     director: 'Фрэнк Дарабонт',
     color: '#536c58',
+    poster: 'https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1599028/4057c4b8-8208-4a04-b169-26b0661453e3/300x450', 
     description: 'Надзиратель блока смертников сталкивается с необычным заключённым, обладающим загадочным даром.',
   },
   {
@@ -70,6 +75,7 @@ export const movies = [
     duration: '2ч 00м',
     director: 'Джордж Миллер',
     color: '#9b633e',
+    poster: 'https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/1629390/72ba01f5-4cb3-49b6-9dd5-1edffe4411d5/300x450', 
     description: 'Макс объединяется с Фуриосой и группой беглянок, пытающихся пересечь пустыню.',
   },
   {
@@ -83,6 +89,7 @@ export const movies = [
     duration: '1ч 47м',
     director: 'Дэмьен Шазелл',
     color: '#4c4c45',
+    poster: 'https://cdnrrviubnyuntopbez5.svc.cdn.yandex.net/get-kinopoisk-image/6201401/16af46be-bcfe-461e-af54-ff17b905b82e/300x450', 
     description: 'Молодой барабанщик попадает под жёсткое руководство преподавателя престижной музыкальной школы.',
   },
 ];
